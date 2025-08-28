@@ -1,0 +1,190 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: #0d0d0d; 
+            --secondary-bg: #1a1a1a; 
+            --accent: #FFD700; 
+            --light-text: #f0f0f0;
+        }
+    
+        body {
+            background-color: var(--main-bg);
+            color: var(--light-text);
+            font-family: 'Poppins', sans-serif; 
+        }
+    
+        /* Center and Right Align */
+        .center-div {
+            display: flex;
+            justify-content: center;
+        }
+        .right-align {
+            display: flex;
+            justify-content: flex-end;
+        }
+    
+        /* Navbar */
+        .navbar {
+            background-color: var(--secondary-bg);
+            padding: 1rem;
+            box-shadow: 0 2px 5px rgba(255, 215, 0, 0.2); 
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            flex:1;
+        }
+    
+        .nav-links li {
+            margin: 0 2rem;
+        }
+    
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light-text);
+            font-weight: bold;
+            font-size: 18px;
+            position: relative;
+        }
+
+        .nav-links a.active {
+            text-shadow:
+        -1px -1px 0 #FFD700,
+         1px -1px 0 #000000,
+        -1px  1px 0 #aa932b,
+         1px  1px 0 #ffdd00;
+        }
+    
+        .nav-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 8px var(--accent); 
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+            text-shadow: 0 0 5px var(--accent);
+            margin-right: 0%;
+        }
+        
+        .main-content {
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .main-content h1 {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+
+        .main-content p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        .glow {
+            text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700;
+        }
+
+    
+        /* Cards */
+        .card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--accent);
+            color: var(--light-text);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+    
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+    
+        /* Buttons */
+        .btn-purple {
+            background-color: var(--accent);
+            color: black;
+            border: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+    
+        .btn-purple:hover {
+            background-color: #ffc107;
+            box-shadow: 0 0 10px var(--accent);
+            color: black;
+        }
+    
+        /* Tables */
+        .table {
+            color: var(--light-text);
+            background-color: var(--secondary-bg);
+            border-collapse: collapse;
+            width: 100%;
+        }
+    
+        .table th, .table td {
+            border: 1px solid var(--accent);
+            padding: 10px;
+            text-align: center;
+        }
+    
+        .table-hover tbody tr:hover {
+            background-color: rgba(255, 215, 0, 0.05); 
+        }
+    
+        /* Total Card (if used separately) */
+        .total-card {
+            color: var(--light-text) !important;
+            border: 1px solid var(--accent);
+            background-color: var(--secondary-bg);
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+            padding: 1rem;
+        }
+    </style>
+    
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+
+        <ul class="nav-links">
+          <li><a href="/home"  class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a></li>
+          <li><a href="/analysis" class="{% if request.endpoint == 'analysis' %}active{% endif %}">Analysis</a></li>
+          <li><a href="/income"  class="{% if request.endpoint == 'income' %}active{% endif %}">Income</a></li>
+          <li><a href="/" class="{% if request.endpoint == 'index' %}active{% endif %}">Dashboard</a></li>
+          <li><a href="/ai" class="{% if request.endpoint == 'ai_report' %}active{% endif %}">AI report </a></li>
+        </ul>
+        
+        </div>
+        <div class="logo">ZeniCore</div>
+      </nav>
+
+    <div class="container py-4">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

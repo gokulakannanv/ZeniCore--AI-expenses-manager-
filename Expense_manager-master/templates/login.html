@@ -1,0 +1,22 @@
+<!-- templates/login.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card p-4" style="max-width: 400px; margin: 0 auto;">
+    <h2 class="mb-4">🔑 Login</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">👤 Username</label>
+            <input type="text" class="form-control" name="username" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">🔒 Password</label>
+            <input type="password" class="form-control" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-purple w-100">🚪 Login</button>
+    </form>
+    <div class="mt-3 text-center total-card">
+        <a href="{{ url_for('register') }}" class="text-muted">📝 Create Account</a>
+    </div>
+</div>
+{% endblock %}

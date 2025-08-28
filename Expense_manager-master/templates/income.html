@@ -1,0 +1,31 @@
+<!-- templates/account.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card p-4" style="max-width: 500px; margin: 0 auto;">
+    <h2 class="mb-4">🪙 Income </h2>
+    <form method="POST" action="/income">
+        <div class="mb-3">
+            <label class="form-label">💰 Monthly Income</label>
+            <input type="number" class="form-control" name="income" 
+                   step="0.01" value="{{ settings.income }}" required>
+        </div>
+        
+        <div class="mb-3">
+    <label class="form-label">🔄 Reset Frequency</label>
+    <select class="form-select" name="reset_frequency">
+        <option value="monthly" {% if settings.reset_frequency == 'monthly' %}selected{% endif %}>
+            📅 Monthly (1st of month)
+        </option>
+        <option value="weekly" {% if settings.reset_frequency == 'weekly' %}selected{% endif %}>
+            📆 Weekly (Every Monday)
+        </option>
+    </select>
+</div>
+<div class="d-flex justify-content-between">
+            <a href="/" class="btn btn-secondary">⬅️ Back</a>
+            <button type="submit" class="btn btn-purple">💾 Save Changes</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
